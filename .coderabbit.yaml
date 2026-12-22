@@ -185,8 +185,9 @@ knowledge_base:
   pull_requests: { scope: auto }
   # Lifted from Org-UI Web dashboard (2026-05-12).
   # Reviews in this org are public, and they can quote the Jira issues that a
-  # pull request references. Keep `project_keys` limited to NOS. A repo file
-  # that sets `usage: auto` keeps Jira off for that repo while it is public.
+  # pull request references. `project_keys` does not limit issues that a pull
+  # request links directly; only `excluded_project_keys` blocks those. A repo
+  # file that sets `usage: auto` keeps Jira off for that repo while it is public.
   jira:
     usage: enabled
     project_keys: [NOS]

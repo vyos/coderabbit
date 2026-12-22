@@ -27,7 +27,7 @@ No local execution. Edit `.coderabbit.yaml` with `yaml-language-server` enabled 
 - **Public-repo edit blindspot:** CodeRabbit ignores `.coderabbit.yaml` changes coming from PRs against public repos — it reads only the base-branch version. PRs that modify this file therefore cannot be self-validated by CodeRabbit. Treat the private sibling's CI as the canary for the same class of bugs.
 - **Divergences from [VyOS-Networks/coderabbit](https://github.com/VyOS-Networks/coderabbit):**
   - `early_access: true` here (public-org tolerance for new CodeRabbit features); `false` there.
-  - `knowledge_base.jira` is limited to `project_keys: [NOS]` here, and `chat.integrations.jira.usage` is `disabled`, because pull requests in this org are public. The Networks baseline enables both and sets no project keys. Each org has its own Jira connection in CodeRabbit.
+  - `knowledge_base.jira` is limited to `project_keys: [NOS]` here, and `chat.integrations.jira.usage` is `disabled`, because pull requests in this org are public. `project_keys` does not limit issues that a pull request links directly; only `excluded_project_keys` blocks those. The Networks baseline enables both and sets no project keys. Each org has its own Jira connection in CodeRabbit.
   - `knowledge_base.linked_repositories` lists `ansible/ansible` because `vyos.vyos` (Ansible collection) lives in this org; the Networks baseline has no linked repos.
   - Networks `base_branches` adds `git-actions` (used by its `.github` repo); this list does not.
 
