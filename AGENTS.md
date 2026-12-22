@@ -13,7 +13,7 @@ Sibling — **not** twin — of [VyOS-Networks/coderabbit](https://github.com/Vy
 
 ## Build / test / run
 
-No local execution. Edit `.coderabbit.yaml` with `yaml-language-server` enabled to honour the in-file `$schema` directive. CodeRabbit re-reads the baseline on the next PR webhook in any consumer.
+There is no application to run. Edit `.coderabbit.yaml` with `yaml-language-server` enabled to honour the in-file `$schema` directive. Before opening a PR, run `coderabbit config validate .coderabbit.yaml --agent`; it must report `ok: true`. CodeRabbit re-reads the baseline on the next PR webhook in any consumer.
 
 ## Repository layout
 
@@ -29,7 +29,8 @@ No local execution. Edit `.coderabbit.yaml` with `yaml-language-server` enabled 
   - `early_access: true` here (public-org tolerance for new CodeRabbit features); `false` there.
   - `chat.integrations.jira.usage` and `knowledge_base.jira.usage` are both `disabled` here — the Atlassian OAuth grant is attached to `VyOS-Networks` only (CodeRabbit allows one GitHub-org → Jira-tenant link per install).
   - `knowledge_base.linked_repositories` lists `ansible/ansible` because `vyos.vyos` (Ansible collection) lives in this org; the Networks baseline has no linked repos.
-  - Networks `base_branches` adds `git-actions` (used by its `.github` repo); this list does not.
+  - `knowledge_base.mcp.usage` is `auto` here (MCP servers are skipped on public repos); `enabled` there. Do not set `enabled` here: reviews in this org are public.
+  - Networks `ignore_usernames` adds `vyos-bot` (its mirror PRs copy PRs from this org); this list does not.
 
 ## Conventions
 

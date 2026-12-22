@@ -64,15 +64,18 @@ reviews:
     ignore_title_keywords:
       - WIP
       - DO NOT MERGE
-      - Bump
     # Skip auto-review for PRs authored by these accounts. Manual
     # `@coderabbitai review` still works if a human asks for one. The list
     # targets bots whose PRs are reviewed elsewhere (Netlify deploys,
-    # Claude bots), so an auto-review adds no signal and burns rate limit.
-    # Mergify-authored backport PRs are deliberately NOT listed: the
-    # Mergify bot holds a licensed CodeRabbit seat, and a port lands on a
-    # different base branch than its source PR, so a fresh review has
-    # value. Both the bare login and the `[bot]` suffix are listed
+    # Claude bots) or are routine dependency updates (Dependabot), so an
+    # auto-review adds no signal and burns rate limit. Dependabot is matched
+    # by author, not by a "Bump" title keyword, because the keyword also
+    # skipped human PRs that upgrade a package.
+    # Mergify-authored backport PRs are deliberately NOT listed: a port
+    # lands on a different base branch than its source PR, so a fresh review
+    # has value. CodeRabbit reviews bot authors only when the bot has an
+    # assigned seat in this org; without one it reports "Bot user detected"
+    # and skips the PR. Both the bare login and the `[bot]` suffix are listed
     # because GitHub Apps use the `[bot]` form, while service/human
     # accounts may share the bare name.
     ignore_usernames:
@@ -80,6 +83,8 @@ reviews:
       - "netlify[bot]"
       - "claude"
       - "claude[bot]"
+      - "dependabot"
+      - "dependabot[bot]"
 
   path_filters:
     - "!**/*.lock"
@@ -118,9 +123,8 @@ reviews:
         (1) Reusable-workflow refs of the form
         `vyos/.github/.github/workflows/<name>.yml@production` are CORRECT and
         canonical. Do NOT suggest changing `@production` to `@current`: `current`
-        is the OLD name, retained only as a temporary bake-period alias and slated
-        for removal. Any AGENTS.md still saying "reusables pinned to @current" or
-        "current (rolling)" is stale post-1c and must not drive review suggestions.
+        is the OLD name and that branch no longer exists. Any AGENTS.md
+        still saying "reusables pinned to @current" or "current (rolling)" is stale post-1c and must not drive review suggestions.
         (2) In the mirror caller `pr-mirror-repo-sync.yml`, `permissions: contents: read`
         is INTENTIONAL: the central reusable workflow performs all push/PR writes with
         the `vyos-bot` GitHub App installation token (minted via the `get-token`
@@ -128,20 +132,17 @@ reviews:
         caller's `permissions` to `contents: write` / `pull-requests: write`.
 
   finishing_touches:
-    # Both docstring and unit-test generation are disabled at the org-wide
-    # level; per-repo `.coderabbit.yaml` files re-enable either feature
-    # where the stack (language, testing framework, doc conventions)
-    # makes it a good fit. Fleet-wide generation is too noisy because
-    # the conventions differ across repos.
-    docstrings:
-      enabled: false
+    # Unit-test generation is disabled at the org-wide level; per-repo
+    # `.coderabbit.yaml` files re-enable it where the stack makes it a good
+    # fit. Fleet-wide generation is too noisy because the conventions differ
+    # across repos. (CodeRabbit retired docstring generation in 2026-11.)
     unit_tests:
       enabled: false
     simplify:
       enabled: true
 
   tools:
-    github-checks: { enabled: true, timeout_ms: 90000 }
+    github-checks: { enabled: true }
     gitleaks: { enabled: true }
     semgrep: { enabled: true }
     languagetool: { enabled: true, level: default, enabled_only: false }
@@ -185,7 +186,10 @@ knowledge_base:
   # Lifted from Org-UI Web dashboard (2026-05-12).
   jira: { usage: disabled }
   linear: { usage: disabled }
-  mcp: { usage: enabled }
+  # `auto` uses MCP servers on private repositories and skips them on public
+  # ones. Reviews of public repositories are public, so keep it that way: do
+  # not set `enabled` here.
+  mcp: { usage: auto }
   # Linked repositories provide cross-repo context to CodeRabbit. Org-specific
   # — vyos org consumes Ansible context because the `vyos.vyos` Ansible
   # collection lives here and references upstream ansible/ansible patterns.
