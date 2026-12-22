@@ -13,7 +13,7 @@ Sibling — **not** twin — of [VyOS-Networks/coderabbit](https://github.com/Vy
 
 ## Build / test / run
 
-No local execution. Edit `.coderabbit.yaml` with `yaml-language-server` enabled to honour the in-file `$schema` directive. Before opening a PR, run `coderabbit config validate .coderabbit.yaml --agent`; it must report `ok: true`. CodeRabbit re-reads the baseline on the next PR webhook in any consumer.
+There is no application to run. Edit `.coderabbit.yaml` with `yaml-language-server` enabled to honour the in-file `$schema` directive. Before opening a PR, run `coderabbit config validate .coderabbit.yaml --agent`; it must report `ok: true`. CodeRabbit re-reads the baseline on the next PR webhook in any consumer.
 
 ## Repository layout
 
