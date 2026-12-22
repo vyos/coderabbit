@@ -1,6 +1,6 @@
 # `vyos/coderabbit` — central CodeRabbit baseline
 
-This repository hosts the org-wide [CodeRabbit](https://www.coderabbit.ai/) configuration for `vyos/*`. It is the whole configuration for a repo that has no `.coderabbit.yaml` of its own, and it is merged underneath a repo's own file when that file sets `inheritance: true`. A repo whose own file does not set it does not use this baseline.
+This repository hosts the org-wide [CodeRabbit](https://www.coderabbit.ai/) configuration for `vyos/*`. It is the starting configuration for a repo that has no `.coderabbit.yaml` of its own, and it is merged underneath a repo's own file when that file sets `inheritance: true`. By default, a repo whose own file does not set it does not use this baseline. CodeRabbit dashboard settings can still apply underneath this file.
 
 CodeRabbit's [central-configuration](https://docs.coderabbit.ai/configuration/central-configuration) feature looks up a repo named exactly `coderabbit` in each org and applies its `.coderabbit.yaml` as the default. This is that repo for `vyos/*`.
 
