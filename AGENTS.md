@@ -27,7 +27,7 @@ No local execution. Edit `.coderabbit.yaml` with `yaml-language-server` enabled 
 - **Public-repo edit blindspot:** CodeRabbit ignores `.coderabbit.yaml` changes coming from PRs against public repos — it reads only the base-branch version. PRs that modify this file therefore cannot be self-validated by CodeRabbit. Treat the private sibling's CI as the canary for the same class of bugs.
 - **Divergences from [VyOS-Networks/coderabbit](https://github.com/VyOS-Networks/coderabbit):**
   - `early_access: true` here (public-org tolerance for new CodeRabbit features); `false` there.
-  - `chat.integrations.jira.usage` and `knowledge_base.jira.usage` are both `disabled` here — the Atlassian OAuth grant is attached to `VyOS-Networks` only (CodeRabbit allows one GitHub-org → Jira-tenant link per install).
+  - `knowledge_base.jira` is limited to `project_keys: [NOS]` here, and `chat.integrations.jira.usage` is `disabled`, because pull requests in this org are public. `project_keys` does not limit issues that a pull request links directly, so `excluded_project_keys` lists every other Jira project. When a Jira project is created, add its key to that list. The Networks baseline enables both and sets no project keys. Each org has its own Jira connection in CodeRabbit.
   - `knowledge_base.linked_repositories` lists `ansible/ansible` because `vyos.vyos` (Ansible collection) lives in this org; the Networks baseline has no linked repos.
   - Networks `base_branches` adds `git-actions` (used by its `.github` repo); this list does not.
 
@@ -42,4 +42,4 @@ No local execution. Edit `.coderabbit.yaml` with `yaml-language-server` enabled 
 
 - Authority: [T8764](https://vyos.dev/T8764) (parent), [T8765](https://vyos.dev/T8765) (provisioning). Confluence: page `847151111`.
 - Rollback: `git revert` the offending commit, or set the file body to `{}` — every inheriting repo falls back to CodeRabbit hardcoded defaults on the next webhook.
-- Cross-org gotcha: the gen-1 mirror pipeline propagates dotfiles between `vyos/<repo>` and `VyOS-Networks/<repo>` mirrors. For mirrored consumer repos, the per-repo `.coderabbit.yaml` on the `vyos` source is the source of truth for both. The only cross-org-safe value for Jira knobs in a per-repo file is `usage: auto` (self-disables on public, activates on private).
+- Cross-org gotcha: the gen-1 mirror pipeline propagates dotfiles between `vyos/<repo>` and `VyOS-Networks/<repo>` mirrors. For mirrored consumer repos, the per-repo `.coderabbit.yaml` on the `vyos` source is the source of truth for both. For Jira, leave `usage` out of a per-repo file to inherit each org's setting; `usage: auto` keeps Jira off on the public side and on for the private mirror. `project_keys` arrays are merged with the baseline, so a per-repo file cannot remove NOS, and a project it adds stays blocked while `excluded_project_keys` lists that project.
