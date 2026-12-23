@@ -186,11 +186,17 @@ knowledge_base:
   # Lifted from Org-UI Web dashboard (2026-05-12).
   # Reviews in this org are public, and they can quote the Jira issues that a
   # pull request references. `project_keys` does not limit issues that a pull
-  # request links directly; only `excluded_project_keys` blocks those. A repo
-  # file that sets `usage: auto` keeps Jira off for that repo while it is public.
+  # request links directly, so `excluded_project_keys` lists every other Jira
+  # project. Add each new Jira project to that list when it is created. `WD` is
+  # the old key of `WEB`; its links still redirect. A repo file that sets
+  # `usage: auto` keeps Jira off for that repo while it is public.
   jira:
     usage: enabled
     project_keys: [NOS]
+    excluded_project_keys:
+      [BD, BIP, CET1, CUS, DAB, DSG, EUCC, FID, FS, FTC, GD, HRD, IDEA, IS, IT,
+       LD, LMP, MC, MDP, MS, MT, NE, PM, PROC, PS, RCT, REL, STIN, TEMPROAD01,
+       UPIPE, VA, VIBE, VTS, WD, WEB]
   linear: { usage: disabled }
   mcp: { usage: enabled }
   # Linked repositories provide cross-repo context to CodeRabbit. Org-specific
